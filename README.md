@@ -8,6 +8,8 @@ Decodes a hidden message from a table of UTF-8 block characters by placing each 
 
 ## Console Output
 
+<img width="305" height="210" alt="Screenshot 2026-12-06 215809" src="https://github.com/user-attachments/assets/1a2326cd-6d37-4c11-a361-74b3f8f3af51" />
+
 ## How It Works
 
 The five letters are pixel art built from three UTF-8 block characters. The full block (█) and dark shade (▓) form the letter shapes, the medium shade (▒) fills the background, and spaces separate each letter group.
