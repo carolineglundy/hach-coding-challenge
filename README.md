@@ -1,75 +1,41 @@
-# React + TypeScript + Vite
+# Hach Coding Challenge: Coordinate Decoder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Decodes a hidden message from a table of UTF-8 block characters by placing each symbol at its (x, y) coordinate on a grid and printing the result to the console.
 
-Currently, two official plugins are available:
+## Hidden Message
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**WATER**
 
-## React Compiler
+## Console Output
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How It Works
 
-## Expanding the ESLint configuration
+The five letters are pixel art built from three UTF-8 block characters. The full block (█) and dark shade (▓) form the letter shapes, the medium shade (▒) fills the background, and spaces separate each letter group.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Setup
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+npm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Run
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+npm run decode
 
-```
+## Test
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+npm test
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Approach
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The grid is stored in a Map keyed by coordinate strings like "x,y" which gives O(1) lookups. Grid dimensions are calculated from the data itself so nothing is hardcoded.
 
-```
+The source table has about 10 scattered entries at the top that share coordinates with the organized entries below. The first occurrence of each coordinate is kept and any later duplicates are skipped.
+
+The example page specifies a bottom left origin, but the challenge page just says to place each symbol at its coordinate and print to the console. Rendering y=0 as the top row produces readable text (WATER). Using a bottom left origin flips the letters upside down.
+
+## Project Structure
+
+Show the file tree with one line descriptions of each file.
+
+## Built With
+
+TypeScript
