@@ -15,7 +15,9 @@ export class GridDecoderService {
     this.maxRowIndex = 0;
 
     for (const { x, y, symbol } of coordinateEntries) {
-      this.symbolMap.set(this.toCoordinateKey(x, y), symbol);
+      if (!this.symbolMap.has(this.toCoordinateKey(x, y))) {
+        this.symbolMap.set(this.toCoordinateKey(x, y), symbol);
+      }
       if (x > this.maxColumnIndex) this.maxColumnIndex = x;
       if (y > this.maxRowIndex) this.maxRowIndex = y;
     }

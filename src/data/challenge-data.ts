@@ -17,7 +17,6 @@ export const CHALLENGE_DATA: CoordinateEntry[] = [
   { x: 2, y: 0, symbol: "▒" },
   { x: 3, y: 0, symbol: "▒" },
   { x: 4, y: 0, symbol: "▓" },
-
   { x: 0, y: 1, symbol: "█" },
   { x: 1, y: 1, symbol: "▒" },
   { x: 2, y: 1, symbol: "▒" },
